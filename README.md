@@ -54,7 +54,18 @@
 
 ### DeepSeek Harness（DSH）
 
-**方式一：装插件（推荐，有 UI 入口）**
+**方式一：通过「发现」索引远程安装（推荐，无需 clone）**
+
+1. 在 DSH 的 Plugins（插件）页启用实验性组合包「自定义插件索引」（Custom plugin indexes）；启用后「已安装」旁出现「发现」标签。
+2. 「发现」→「添加索引源」→ 粘贴索引地址：
+
+   ```
+   https://raw.githubusercontent.com/ichuifeng/guanzhao-mode-ask/main/docs/index.json
+   ```
+
+3. 在「发现」里搜「观照」或 `guanzhao`，点「安装」并确认（会显示 Git 仓库、commit 与目录 `dsh-plugin`）。
+
+**方式二：装本地目录（开发者）**
 
 Plugins → Add plugin → 选本地目录 `dsh-plugin/`。
 （或调用 `plugin_manager` 的 `install_bundle`，target 指向 `dsh-plugin/`。）
@@ -67,7 +78,7 @@ Plugins → Add plugin → 选本地目录 `dsh-plugin/`。
 
 > 观照一下：……
 
-**方式二：不放插件，放技能文件**
+**方式三：不放插件，放技能文件**
 
 把 `skills/guanzhao-mode-ask/` 复制到：
 
