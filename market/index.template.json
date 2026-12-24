@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Guanzhao mode asker",
+    "zh": "观照模式追问器"
+  },
+  "plugins": [
+    {
+      "name": "dsh-guanzhao-mode-ask",
+      "title": {
+        "en": "Guanzhao mode asker",
+        "zh": "观照模式追问器"
+      },
+      "description": {
+        "en": "Three questions that surface a passage's implicit value stance, unspoken premises and beneficiaries.",
+        "zh": "用三问照出一段文本的隐含价值立场、未言明前提与受益方。只做观照，不下真假结论。"
+      },
+      "author": "ichuifeng",
+      "homepage": "https://github.com/ichuifeng/guanzhao-mode-ask#readme",
+      "repository": {
+        "url": "https://github.com/ichuifeng/guanzhao-mode-ask",
+        "directory": "dsh-plugin"
+      },
+      "versions": [
+        {
+          "version": "1.2.1",
+          "publishTimestamp": 0,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ichuifeng/guanzhao-mode-ask",
+            "commit": "<COMMIT_SHA>",
+            "path": "dsh-plugin"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5"
+          }
+        }
+      ]
+    }
+  ]
+}

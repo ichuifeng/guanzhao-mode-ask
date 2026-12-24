@@ -1,0 +1,4 @@
+- insert:
+    - id: guanzhao-mode-ask
+      name: dsh-guanzhao-mode-ask
+      config: {}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>观照模式追问器 · 书签</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f8fafc; color: #0f172a; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  main { max-width: 560px; padding: 32px 24px; }
+  h1 { font-size: 24px; margin: 0 0 8px; }
+  p { line-height: 1.7; color: #334155; }
+  a.bm { display: inline-block; margin: 20px 0; padding: 12px 22px; background: #1e1b4b; color: #fbbf24; border-radius: 12px; font-weight: 600; text-decoration: none; font-size: 17px; cursor: grab; }
+  a.bm:active { cursor: grabbing; }
+  .note { font-size: 13px; color: #64748b; }
+  button { padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>观照模式追问器</h1>
+  <p>把这个按钮拖到你的浏览器书签栏，或拖到书签管理器里：</p>
+  <a class="bm" id="bm" href="#">📌 观照三问</a>
+  <p class="note">用法：在任意网页上选中一段文字 → 点书签 → 三问提示词（含选中文本）会复制到剪贴板 → 粘贴到任意 AI 对话框。没有选中文字时会弹框让你粘贴文本。</p>
+  <p class="note">书签需要手动拖拽创建，浏览器不允许网页直接替你添加书签。</p>
+  <p><button id="copy" type="button">复制书签地址</button> <span id="msg" class="note"></span></p>
+</main>
+<script>
+  var code = `(function () {
+    var sel = (window.getSelection && window.getSelection().toString().trim()) || '';
+    var text = sel;
+    if (!text) { try { text = prompt('要观照的文本（请粘贴）：'); } catch (e) { text = ''; } }
+    if (!text) return;
+
+    var head = '你是「观照模式追问器」。对下面这段文本，只输出三张卡片，不下「真/假」结论、不给解决方案：\\n\\n① 观照模式：这段话预设了什么价值立场？（如技术乐观 / 增长主义 / 资本视角 / 道德优越…）\\n② 未言明的前提：它把什么当成了不言自明、无需证明的东西？\\n③ 受益方：谁从这个前提里受益？（谁被默认、谁被忽略）\\n\\n规则：只做追问；确定不了就标「推断」。\\n\\n文本：\\n';
+    var payload = head + text;
+
+    var done = function () {
+      var el = document.createElement('div');
+      el.textContent = '观照三问已复制，去任意 AI 对话里粘贴';
+      el.style.cssText = 'position:fixed;z-index:2147483647;left:50%;top:24px;transform:translateX(-50%);background:#1e1b4b;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;font-family:system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3)';
+      document.body.appendChild(el);
+      setTimeout(function () { el.remove(); }, 2600);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(payload).then(done, function () {
+        alert('复制失败，请手动复制：\\n\\n' + payload);
+      });
+    } else {
+      alert('此页面不支持自动复制，请手动复制：\\n\\n' + payload);
+    }
+  })();`;
+  var href = 'javascript:' + encodeURIComponent(code);
+  document.getElementById('bm').href = href;
+  document.getElementById('copy').addEventListener('click', function () {
+    (navigator.clipboard ? navigator.clipboard.writeText(href) : Promise.reject())
+      .then(function () { document.getElementById('msg').textContent = '已复制'; })
+      .catch(function () { document.getElementById('msg').textContent = '复制失败，请手动新建书签'; });
+  });
+</script>
+</body>
+</html>
