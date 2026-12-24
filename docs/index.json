@@ -15,6 +15,7 @@
         "en": "Three questions that surface a passage's implicit value stance, unspoken premises and beneficiaries.",
         "zh": "用三问照出一段文本的隐含价值立场、未言明前提与受益方。只做观照，不下真假结论。"
       },
+      "icon": "icons/guanzhao-mode-ask.svg",
       "author": "ichuifeng",
       "homepage": "https://github.com/ichuifeng/guanzhao-mode-ask#readme",
       "repository": {
