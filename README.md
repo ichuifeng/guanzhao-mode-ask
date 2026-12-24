@@ -44,7 +44,7 @@
 | `codex/AGENTS.md` | 贴进 Codex 的 `AGENTS.md` 用的指令片段 |
 | `claude/commands/guanzhao-mode-ask.md` | Claude Code 的 slash command |
 | `examples/` | 输入 → 三问输出的示例 |
-| `market/` | DSH 插件索引模板与图标（GitHub Pages 用） |
+| `market/` | DSH 插件索引模板与图标（raw 地址 / GitHub Pages 用） |
 | `docs/` | 发布说明与生成的插件索引 `index.json` |
 | `tools/` | 生成脚本（见下） |
 
@@ -98,7 +98,7 @@ Plugins → Add plugin → 选本地目录 `dsh-plugin/`。
 
 ## 分享 / 发布
 
-见 [docs/PUBLISH.md](docs/PUBLISH.md)：推到 GitHub、发布到 npm、生成 DSH 插件索引（GitHub Pages）。
+见 [docs/PUBLISH.md](docs/PUBLISH.md)：推到 GitHub、发布到 npm、生成 DSH 插件索引（用 raw 地址即可，无需开启 Pages）。
 
 ## License
 
