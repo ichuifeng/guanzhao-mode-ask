@@ -23,7 +23,7 @@ git push -u origin main
 
 > 提示：本地目录安装是 link 到 checkout，改动文件后按 DSH 提示重载即可；若曾通过 npm 装过同名包，替换需要重启。
 
-## 3. 分享给别人的三种方式
+## 3. 分享给别人的四种方式
 
 ### A. 直接给 Git 仓库（最简单）
 
@@ -40,25 +40,26 @@ npm publish --access public
 
 之后在 DSH 里按包名 `dsh-guanzhao-mode-ask` 安装。
 
-### C. 做一个 DSH 插件索引（GitHub Pages）
+### C. 用 raw 地址做插件索引（推荐，免开启 Pages）
 
-1. 复制模板并替换占位符：
+`docs/index.json` 已生成并回填了正确的 `commit`，把它推到仓库后，直接用 raw 地址作为索引源，**无需开启 GitHub Pages**：
 
-```sh
-cd guanzhao-mode-ask
-OWNER=你的GitHub用户名
-COMMIT=$(git rev-parse HEAD)
-STAMP=$(git log -1 --format=%ct)
-sed -e "s/<OWNER>/$OWNER/g" \
-    -e "s/<COMMIT_SHA>/$COMMIT/g" \
-    -e "s/\"publishTimestamp\": 0/\"publishTimestamp\": $STAMP/" \
-    market/index.template.json > docs/index.json
-cp -r market/icons docs/icons
+```
+https://raw.githubusercontent.com/<OWNER>/guanzhao-mode-ask/main/docs/index.json
 ```
 
+在 DSH 的插件页「发现」标签添加这个索引源（需先在插件页启用实验性的「自定义插件索引」组合包）。
+
+> 每次发新版本后，重新生成 `docs/index.json`（`node tools/make-index.mjs`）并 push，让索引里的 `commit` 指向新的提交。
+
+### D. 用 GitHub Pages 做插件索引（可选，地址更友好）
+
+想要一个更稳定、更友好的索引地址时再走这步：
+
+1. 确保 `docs/index.json` 与 `docs/icons/` 已就位（`node tools/make-index.mjs` 会生成）。
 2. 打开 GitHub 仓库 Settings → Pages，Source 选 `main` 分支 `/docs` 目录。
 3. 索引地址为 `https://<OWNER>.github.io/guanzhao-mode-ask/index.json`。
-4. 在 DSH 的插件页「发现」标签添加这个索引源（需先在插件页启用实验性的「自定义插件索引」组合包）。
+4. 在 DSH 的插件页「发现」标签添加这个索引源。
 
 ## 注意
 
