@@ -1,7 +1,7 @@
 {
   "name": "dsh-guanzhao-mode-ask",
-  "version": "1.2.1",
-  "description": "观照模式追问器：三问照出文本的隐含立场、未言明前提与受益方。只做观照，不下真假结论。",
+  "version": "2.0.0",
+  "description": "观照模式追问器（三合一）：观照三问（/guanzhao）+ 悟V9.0 深照/完整七层（/shenzhao）。三问照出隐含立场、未言明前提与受益方；深照用悟V9.0 框架做短版（≤300字）或完整七层。只观照，不下真假结论。",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ichuifeng/guanzhao-mode-ask.git",
@@ -11,10 +11,14 @@
     "dsh",
     "dsh-plugin",
     "skill",
+    "command",
     "reflection",
     "观照",
     "反思",
-    "认知"
+    "认知",
+    "悟",
+    "deep-see",
+    "framework"
   ],
   "author": "ichuifeng",
   "license": "MIT",
@@ -23,11 +27,13 @@
   "exports": {
     ".": "./index.js",
     "./package.json": "./package.json",
+    "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
   "files": [
     "index.js",
+    "client.js",
     "cordis.patch.yml",
     "locale/*.json",
     "docs",
@@ -40,6 +46,13 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
     }
   }
 }
