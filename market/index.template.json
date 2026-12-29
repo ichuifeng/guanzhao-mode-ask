@@ -12,9 +12,10 @@
         "zh": "观照模式追问器"
       },
       "description": {
-        "en": "Three questions that surface a passage's implicit value stance, unspoken premises and beneficiaries.",
-        "zh": "用三问照出一段文本的隐含价值立场、未言明前提与受益方。只做观照，不下真假结论。"
+        "en": "Guanzhao three questions (/guanzhao) + Wu V9.0 deep-see / full seven layers (/shenzhao). Asks; never judges.",
+        "zh": "观照三问（/guanzhao）+ 悟V9.0 深照/完整七层（/shenzhao）。三问照出隐含立场、未言明前提与受益方；深照用悟V9.0 框架做短版或完整七层。只观照，不下真假结论。"
       },
+      "icon": "icons/guanzhao-mode-ask.svg",
       "author": "ichuifeng",
       "homepage": "https://github.com/ichuifeng/guanzhao-mode-ask#readme",
       "repository": {
@@ -23,7 +24,7 @@
       },
       "versions": [
         {
-          "version": "1.2.1",
+          "version": "2.0.0",
           "publishTimestamp": 0,
           "source": {
             "type": "git",
